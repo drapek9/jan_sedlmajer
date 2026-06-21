@@ -1,0 +1,421 @@
+/* Odhad nemovitosti – formulář */
+
+.text-accent {
+  color: var(--accent);
+}
+
+.estimate-form-section {
+  padding: 0 0 80px;
+  background: var(--cream);
+}
+
+.estimate-form-section__inner {
+  max-width: 960px;
+}
+
+#odhad-formular {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.estimate-page-info {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+.estimate-page-info .estimate-page__info {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: var(--shadow-lg);
+}
+
+.form-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-card__subtitle {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  margin-bottom: 24px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .form-grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.form-fieldset:last-of-type {
+  margin-bottom: 0;
+}
+
+.form-fieldset__legend {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--black);
+}
+
+.form-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--gray-700);
+  line-height: 1.5;
+}
+
+.form-radio input {
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.form-group .form-radio,
+.form-group .form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+.form-group .form-radio input,
+.form-group .form-checkbox input {
+  width: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.form-radio:has(input:checked) {
+  color: var(--black);
+}
+
+.form-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .form-checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 20px;
+  }
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--gray-700);
+  line-height: 1.5;
+}
+
+.form-checkbox input {
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.form-checkbox:has(input:checked) {
+  color: var(--black);
+}
+
+[data-estimate-field][hidden] {
+  display: none;
+}
+
+.form-type-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.form-type-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 12px 10px;
+  gap: 4px;
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-type-card:hover {
+  border-color: rgba(114, 157, 185, 0.55);
+}
+
+.form-type-card:has(.form-type-card__input:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.form-type-card__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.form-type-card__check {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.form-type-card__check svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.form-type-card:has(.form-type-card__input:checked) .form-type-card__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.form-type-card:has(.form-type-card__input:checked) .form-type-card__icon,
+.form-type-card:has(.form-type-card__input:checked) .form-type-card__label {
+  opacity: 0.35;
+}
+
+.form-type-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.form-type-card__icon img {
+  display: block;
+  width: auto;
+  height: 14.25rem;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.form-type-card__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--black);
+  transition: opacity 0.2s ease;
+}
+
+.form-estimate-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s ease;
+}
+
+.form-estimate-body.is-open {
+  grid-template-rows: 1fr;
+}
+
+.form-estimate-body__inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.form-estimate-body.is-open .form-estimate-body__inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-estimate-body.is-open .form-estimate-body__inner > .form-fieldset:first-child {
+  margin-top: 24px;
+}
+
+.form-estimate-actions {
+  margin-top: 24px;
+}
+
+.form-estimate-actions .form-error {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.form-estimate-actions .form-note {
+  margin-top: 16px;
+}
+
+.estimate-form__submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-hint {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+
+.form-error {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: #b42318;
+  background: #fef3f2;
+  border-radius: var(--radius);
+}
+
+.form-card .form-group > label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--black);
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  background: var(--off-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(114, 157, 185, 0.2);
+}
+
+.form-success {
+  text-align: center;
+  padding: 32px;
+}
+
+.form-success__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  background: rgba(114, 157, 185, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-dark);
+}
+
+.form-success__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.form-success__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.form-success__text {
+  color: var(--gray-700);
+  line-height: 1.7;
+}
+
+@media (max-width: 479px) {
+  .form-type-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .form-type-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+  }
+
+  .form-type-card__icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .form-type-card__icon img {
+    height: 10.25rem;
+  }
+
+  .form-type-card__check svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-estimate-body,
+  .form-estimate-body__inner {
+    transition: none;
+  }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kontaktujte Jana Sedlmajera – realitního makléře ve Vyškově. Odhad nemovitosti zdarma.">
+  <title>Kontakt | Jan Sedlmajer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__text">
+          <span class="logo__name">Jan <span class="logo__name-accent">Sedlmajer</span></span>
+          <span class="logo__subtitle">Realitní makléř</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="o-mne.html" class="nav__link">O mně</a>
+        <a href="reference.html" class="nav__link">Reference</a>
+        <a href="nemovitosti.html" class="nav__link">Nemovitosti</a>
+        <a href="sluzby.html" class="nav__link">Služby</a>
+        <a href="kontakt.html" class="nav__link">Kontakt</a>
+      </nav>
+      <div class="header__contact">
+        <a href="tel:+420734355843" class="header__phone">+420 734 355 843</a>
+        <a href="kontakt.html" class="btn btn--primary">Kontaktujte mě</a>
+      </div>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav">
+    <a href="o-mne.html" class="mobile-nav__link">O mně</a>
+    <a href="reference.html" class="mobile-nav__link">Reference</a>
+    <a href="nemovitosti.html" class="mobile-nav__link">Nemovitosti</a>
+    <a href="sluzby.html" class="mobile-nav__link">Služby</a>
+    <a href="kontakt.html" class="mobile-nav__link">Kontakt</a>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container fade-in">
+      <div class="section-label">Kontakt</div>
+      <h1>Spojte se se mnou</h1>
+      <p>Rád vám pomohu s prodejem, pronájmem nebo odhadem nemovitosti. Napište mi nebo zavolejte.</p>
+    </div>
+  </section>
+
+  <section class="contact-page">
+    <div class="container contact-grid">
+      <div class="contact-info fade-in">
+        <h2>Kontaktní údaje</h2>
+
+        <div class="contact-item">
+          <div class="contact-item__icon"><span data-icon="phone"></span></div>
+          <div>
+            <h4>Telefon</h4>
+            <a href="tel:+420734355843">+420 734 355 843</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon"><span data-icon="email"></span></div>
+          <div>
+            <h4>E-mail</h4>
+            <a href="mailto:jan.sedlmajer@re-max.cz">jan.sedlmajer@re-max.cz</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon"><span data-icon="location"></span></div>
+          <div>
+            <h4>Adresa kanceláře</h4>
+            <p>Purkyňova 143/18<br>682 01 Vyškov</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon"><span data-icon="clock"></span></div>
+          <div>
+            <h4>Dostupnost</h4>
+            <p>Po–Pá: 9:00–17:00<br>Po domluvě i mimo pracovní dobu</p>
+          </div>
+        </div>
+
+        <div class="contact-remax">
+          <img src="images/remax_logo.png" alt="RE/MAX" class="contact-remax__logo">
+        </div>
+      </div>
+
+      <div class="contact-form fade-in">
+        <h3>Napište mi</h3>
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Jméno a příjmení *</label>
+              <input type="text" id="name" name="name" required placeholder="Vaše jméno">
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon</label>
+              <input type="tel" id="phone" name="phone" placeholder="+420 ...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" required placeholder="vas@email.cz">
+          </div>
+          <div class="form-group">
+            <label for="service">S čím vám mohu pomoci?</label>
+            <select id="service" name="service">
+              <option value="">Vyberte službu</option>
+              <option value="odhad">Odhad nemovitosti zdarma</option>
+              <option value="prodej">Prodej nemovitosti</option>
+              <option value="pronajem">Pronájem nemovitosti</option>
+              <option value="konzultace">Konzultace</option>
+              <option value="jine">Jiné</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Zpráva</label>
+            <textarea id="message" name="message" placeholder="Napište mi, s čím vám mohu pomoci..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold" style="width: 100%;">Odeslat zprávu</button>
+          <p class="form-note">Odesláním souhlasíte se zpracováním osobních údajů za účelem odpovědi na váš dotaz.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="logo__name">Jan Sedlmajer</span>
+          <p>Realitní makléř ve Vyškově a okolí.</p>
+          <div class="footer__remax">
+            <img src="images/remax_logo_bile.png" alt="RE/MAX" class="footer__remax-logo">
+            <span>Atraktiv</span>
+          </div>
+        </div>
+        <div>
+          <h4>Navigace</h4>
+          <ul class="footer__links">
+            <li><a href="o-mne.html">O mně</a></li>
+            <li><a href="reference.html">Reference</a></li>
+            <li><a href="nemovitosti.html">Nemovitosti</a></li>
+            <li><a href="sluzby.html">Služby</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Služby</h4>
+          <ul class="footer__links">
+            <li><a href="odhad.html">Odhad zdarma</a></li>
+            <li><a href="sluzby.html#prodej">Prodej</a></li>
+            <li><a href="sluzby.html#pronajem">Pronájem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <div class="footer__contact-item"><span class="icon-wrap icon-wrap--sm" data-icon="phone"></span> +420 734 355 843</div>
+          <div class="footer__contact-item"><span class="icon-wrap icon-wrap--sm" data-icon="email"></span> jan.sedlmajer@re-max.cz</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Jan Sedlmajer</span>
+        <span class="footer__credit">Web vytvořil <a href="https://simondrapal.cz/" class="footer__credit-link" target="_blank" rel="noopener noreferrer">Šimon Drápal</a></span>
+        <span>IČ: 08764719</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
